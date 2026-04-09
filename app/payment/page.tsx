@@ -67,49 +67,49 @@ export default function PaymentScreen() {
         </div>
 
         <h3 className="font-bold text-black mb-4 px-1">Select Payment Method</h3>
-        
+
         <div className="space-y-4 mt-2">
           {/* Methods */}
           <label className={`flex items-center p-4 bg-white rounded-2xl border-2 transition-all shadow-sm ${method === 'upi' ? 'border-[#FF593C] bg-[#FF593C]/5 shadow-md transform scale-[1.02]' : 'border-gray-100 hover:border-gray-200'} cursor-pointer`}>
-             <input type="radio" value="upi" checked={method === 'upi'} onChange={() => setMethod('upi')} className="hidden" />
-             <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 transition-colors ${method === 'upi' ? 'bg-[#FF593C]/20 text-[#FF593C]' : 'bg-gray-50 text-gray-600'}`}>
-               <span className="font-extrabold text-sm">UPI</span>
-             </div>
-             <div className="flex-1">
-               <div className={`text-base font-black transition-colors ${method === 'upi' ? 'text-black' : 'text-gray-700'}`}>UPI Apps</div>
-               <div className="text-xs font-semibold text-gray-400 mt-0.5">GPay, PhonePe, Paytm</div>
-             </div>
-             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${method === 'upi' ? 'border-[#FF593C]' : 'border-gray-300'}`}>
-                {method === 'upi' && <div className="w-3 h-3 rounded-full bg-[#FF593C]" />}
-             </div>
+            <input type="radio" value="upi" checked={method === 'upi'} onChange={() => setMethod('upi')} className="hidden" />
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 transition-colors ${method === 'upi' ? 'bg-[#FF593C]/20 text-[#FF593C]' : 'bg-gray-50 text-gray-600'}`}>
+              <span className="font-extrabold text-sm">UPI</span>
+            </div>
+            <div className="flex-1">
+              <div className={`text-base font-black transition-colors ${method === 'upi' ? 'text-black' : 'text-gray-700'}`}>UPI Apps</div>
+              <div className="text-xs font-semibold text-gray-400 mt-0.5">GPay, PhonePe, Paytm</div>
+            </div>
+            <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${method === 'upi' ? 'border-[#FF593C]' : 'border-gray-300'}`}>
+              {method === 'upi' && <div className="w-3 h-3 rounded-full bg-[#FF593C]" />}
+            </div>
           </label>
 
           <label className={`flex items-center p-4 bg-white rounded-2xl border-2 transition-all shadow-sm ${method === 'card' ? 'border-[#FF593C] bg-[#FF593C]/5 shadow-md transform scale-[1.02]' : 'border-gray-100 hover:border-gray-200'} cursor-pointer`}>
-             <input type="radio" value="card" checked={method === 'card'} onChange={() => setMethod('card')} className="hidden" />
-             <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 transition-colors ${method === 'card' ? 'bg-[#FF593C]/20 text-[#FF593C]' : 'bg-gray-50 text-gray-600'}`}>
-               <CreditCard size={22} />
-             </div>
-             <div className="flex-1">
-               <div className={`text-base font-black transition-colors ${method === 'card' ? 'text-black' : 'text-gray-700'}`}>Credit / Debit Card</div>
-               <div className="text-xs font-semibold text-gray-400 mt-0.5">Visa, Mastercard, RuPay</div>
-             </div>
-             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${method === 'card' ? 'border-[#FF593C]' : 'border-gray-300'}`}>
-                {method === 'card' && <div className="w-3 h-3 rounded-full bg-[#FF593C]" />}
-             </div>
+            <input type="radio" value="card" checked={method === 'card'} onChange={() => setMethod('card')} className="hidden" />
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 transition-colors ${method === 'card' ? 'bg-[#FF593C]/20 text-[#FF593C]' : 'bg-gray-50 text-gray-600'}`}>
+              <CreditCard size={22} />
+            </div>
+            <div className="flex-1">
+              <div className={`text-base font-black transition-colors ${method === 'card' ? 'text-black' : 'text-gray-700'}`}>Credit / Debit Card</div>
+              <div className="text-xs font-semibold text-gray-400 mt-0.5">Visa, Mastercard, RuPay</div>
+            </div>
+            <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${method === 'card' ? 'border-[#FF593C]' : 'border-gray-300'}`}>
+              {method === 'card' && <div className="w-3 h-3 rounded-full bg-[#FF593C]" />}
+            </div>
           </label>
 
           <label className={`flex items-center p-4 bg-white rounded-2xl border-2 transition-all shadow-sm ${method === 'cod' ? 'border-[#FF593C] bg-[#FF593C]/5 shadow-md transform scale-[1.02]' : 'border-gray-100 hover:border-gray-200'} cursor-pointer`}>
-             <input type="radio" value="cod" checked={method === 'cod'} onChange={() => setMethod('cod')} className="hidden" />
-             <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 transition-colors ${method === 'cod' ? 'bg-[#FF593C]/20 text-[#FF593C]' : 'bg-gray-50 text-gray-600'}`}>
-               <Banknote size={22} />
-             </div>
-             <div className="flex-1">
-               <div className={`text-base font-black transition-colors ${method === 'cod' ? 'text-black' : 'text-gray-700'}`}>Cash on Delivery</div>
-               <div className="text-xs font-semibold text-gray-400 mt-0.5">Pay exactly upon arrival</div>
-             </div>
-             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${method === 'cod' ? 'border-[#FF593C]' : 'border-gray-300'}`}>
-                {method === 'cod' && <div className="w-3 h-3 rounded-full bg-[#FF593C]" />}
-             </div>
+            <input type="radio" value="cod" checked={method === 'cod'} onChange={() => setMethod('cod')} className="hidden" />
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-4 transition-colors ${method === 'cod' ? 'bg-[#FF593C]/20 text-[#FF593C]' : 'bg-gray-50 text-gray-600'}`}>
+              <Banknote size={22} />
+            </div>
+            <div className="flex-1">
+              <div className={`text-base font-black transition-colors ${method === 'cod' ? 'text-black' : 'text-gray-700'}`}>Cash on Delivery</div>
+              <div className="text-xs font-semibold text-gray-400 mt-0.5">Pay exactly upon arrival</div>
+            </div>
+            <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${method === 'cod' ? 'border-[#FF593C]' : 'border-gray-300'}`}>
+              {method === 'cod' && <div className="w-3 h-3 rounded-full bg-[#FF593C]" />}
+            </div>
           </label>
         </div>
       </div>
@@ -120,7 +120,7 @@ export default function PaymentScreen() {
           <ShieldCheck size={14} className="text-green-500 mr-1" />
           <p className="text-[10px] text-gray-500 font-medium">100% Secure Payments • Powered by Razorpay</p>
         </div>
-        <button 
+        <button
           onClick={handlePlaceOrder}
           disabled={total === 0}
           className="w-full bg-[#FF593C] text-white h-14 rounded-xl font-bold text-lg shadow-sm active:scale-95 transition-transform flex items-center justify-center disabled:opacity-50"

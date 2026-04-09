@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #FF593C;
+  --color-dark: #1A1A2E;
+  --color-btn: #FFF8F0;
+  --color-action: #F8DE22;
+  --color-text-main: #000000;
+  --background: #FFFFFF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--color-text-main);
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  /* Mobile app constraint constraints */
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: var(--color-primary);
+  /* The body background is primary to fit splash/theme, but pages can override container */
+}
+
+/* Base mobile container wrapper to fix iOS safe area and styling */
+#root-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #FFFFFF; /* default page bg */
+}
+
+/* Hide scrollbars for slick mobile feel */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
